@@ -1,0 +1,10 @@
+# yig'ilgan sayt (GitHub Actions o'zi yig'adi)
+dist/
+*.zip
+
+# muharrir va lokal sozlamalar
+.claude/
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini

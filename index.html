@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shohruz | Educator &amp; Tech Enthusiast</title>
+<meta name="description" content="Shohruz — university lecturer and tech enthusiast.">
+<meta name="theme-color" content="#0b0c14">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="canonical" href="https://shohr.uz/">
+
+<!-- Ijtimoiy tarmoqlarda ulashilganda chiqadigan kartochka (Telegram, LinkedIn, X ...) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shohr.uz/">
+<meta property="og:title" content="Shohruz | Educator &amp; Tech Enthusiast">
+<meta property="og:description" content="University lecturer and tech enthusiast. Still the most curious student in the room.">
+<meta property="og:image" content="https://shohr.uz/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A man sitting on a hilltop beside a motorcycle at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Qidiruv tizimlari uchun: kim ekanligingiz va ijtimoiy profillaringiz -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Shohruz","url":"https://shohr.uz/",
+ "jobTitle":"University Lecturer","description":"University lecturer and tech enthusiast.",
+ "image":"https://shohr.uz/assets/og-image.jpg",
+ "sameAs":["https://t.me/s404ruz","https://github.com/s404ruz","https://www.linkedin.com/in/s404ruz"]}
+</script>
+
+<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/swanky-and-moo-moo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
+<style>
+  /* Inter — loyiha ichida saqlangan (SIL Open Font License), o'zgaruvchan shrift: 300–500 bitta faylda */
+  @font-face{
+    font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;
+    src:url('assets/fonts/inter-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Inter';font-style:normal;font-weight:300 500;font-display:swap;
+    src:url('assets/fonts/inter-latin-ext.woff2') format('woff2');
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  /* Qo'lyozma shrift — loyiha ichida saqlangan (SIL Open Font License) */
+  @font-face{
+    font-family:'Swanky and Moo Moo';font-style:normal;font-weight:400;font-display:block;
+    src:url('assets/fonts/swanky-and-moo-moo-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Swanky and Moo Moo';font-style:normal;font-weight:400;font-display:block;
+    src:url('assets/fonts/swanky-and-moo-moo-latin-ext.woff2') format('woff2');
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  :root{
+    --nav-ink:#e8dfcf;          /* menyu matni — iliq oq */
+    --nav-soft:#d9cbb2;         /* Resume — biroz bejroq */
+    --nav-dim:rgba(232,223,207,.55);
+    --nav-line:rgba(232,223,207,.22);
+    --pad:clamp(20px,2vw,40px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:#0b0c14;
+    color:var(--nav-ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    position:fixed;top:0;left:0;right:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:clamp(18px,1.9vw,28px) var(--pad);
+  }
+  .nav-links{display:flex;gap:clamp(18px,2.2vw,44px)}
+  .nav-links a,
+  .resume{
+    font-size:clamp(13px,1.05vw,16px);
+    font-weight:400;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    transition:color .3s, opacity .3s;
+  }
+  .nav-links a{color:var(--nav-ink);opacity:.92}
+  .nav-links a:hover{opacity:1;color:#fff}
+  /* qaysi bo'lim ko'rinib tursa, o'sha havola yorqinroq */
+  .has-active .nav-links a{opacity:.62}
+  .has-active .nav-links a.active,.has-active .nav-links a:hover{opacity:1;color:#fff}
+
+  /* Skrol qilinganda menyu ostidagi matn xiralashib yo'qoladi */
+  .nav-veil{
+    position:fixed;inset:0 0 auto 0;height:clamp(96px,11vw,150px);z-index:9;pointer-events:none;opacity:0;
+    background:linear-gradient(rgba(3,7,14,.55),rgba(3,7,14,0));
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);
+  }
+  .nav-right{display:flex;align-items:center}
+  .resume{color:var(--nav-soft);display:inline-flex;align-items:center;gap:.45em}
+  .resume:hover{color:#fff}
+  .resume svg{width:.8em;height:.8em;transition:transform .3s}
+  .resume:hover svg{transform:translate(2px,-2px)}
+  .nav-divider{width:1px;height:1.25em;background:var(--nav-line);margin:0 clamp(16px,2vw,40px)}
+  .role{font-size:clamp(12px,.92vw,14px);font-weight:300;color:var(--nav-dim);letter-spacing:.01em}
+
+  /* ---------- Hero (rasmli fon) ----------
+     Fon ekranga "yopishib" turadi (sticky), keyingi bo'limlar uning ustidan suzib chiqadi.
+     Skrol paytida kamera yuqoriga — tungi osmonga ko'tariladi (js/hero-scene.js). */
+  .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden}
+  .scroll-dim{position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(2,6,10,.5);opacity:0}
+  .hero-bg{
+    position:absolute;inset:-4%;            /* qimirlaganda chetlar ko'rinmasligi uchun zaxira */
+    background:url('assets/hero.jpg') center 60% / cover no-repeat;
+    will-change:transform;
+    transform:translate3d(0,0,0) scale(1.02);
+  }
+  /* Jonli fon (WebGL) — rasm ustida, tayyor bo'lgach sekin paydo bo'ladi */
+  .hero-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+  .hero-gl.on{opacity:1}
+  /* Navbar o'qilishi uchun tepada yengil qoraytirish */
+  .hero::after{
+    content:"";position:absolute;inset:0 0 auto 0;height:180px;pointer-events:none;
+    background:linear-gradient(rgba(8,10,20,.45),transparent);
+  }
+
+  /* ---------- Ism va tanishtiruv ---------- */
+  .hero-text{
+    position:absolute;z-index:2;inset:0 auto auto 0;
+    padding:112px 16px 0;                       /* mobil */
+    font-family:'Swanky and Moo Moo',cursive;
+    font-weight:400;
+    color:rgb(214,200,178);                     /* qum rang */
+    pointer-events:none;
+    will-change:transform;
+  }
+  .hero-text h1{font-weight:400;font-size:2.25rem;line-height:2.75rem;max-width:100%}
+  .hero-text .name{
+    display:block;margin-top:.25rem;
+    font-size:4.5rem;line-height:1;
+    -webkit-text-stroke:clamp(.02rem,.05vw,.045rem) currentColor;  /* biroz qalinroq */
+    paint-order:stroke;
+  }
+  .hero-text p{margin-top:1rem;font-size:1.75rem;line-height:1.375;text-wrap:pretty}
+  .hero-text p span{display:block}
+
+  @media (min-width:768px){
+    .hero-text h1{font-size:2.5rem;line-height:1}
+    .hero-text .name{font-size:6rem}
+    .hero-text p{margin-top:1.25rem;font-size:2rem}
+    .hero-text p span{white-space:nowrap}
+  }
+  @media (min-width:1024px){
+    .hero-text{padding:144px 24px 0}
+    .hero-text h1{font-size:3rem}
+    .hero-text .name{font-size:8rem}
+    .hero-text p{margin-top:1.5rem;font-size:2.25rem}
+  }
+  @media (min-width:1536px){
+    .hero-text{padding:176px 32px 0}
+  }
+  /* Past landshaft ekranlar */
+  @media (orientation:landscape) and (max-height:520px){
+    .hero-text{padding-top:96px}
+    .hero-text h1{font-size:1.625rem}
+    .hero-text .name{font-size:3.75rem}
+    .hero-text p{margin-top:.75rem;font-size:1.25rem}
+  }
+
+  /* So'zlar niqob ichidan pastdan qiyshayib ko'tariladi */
+  .mask{display:inline-block;vertical-align:bottom;clip-path:inset(-25% -12% -110%)}
+  .word{display:inline-block;transform-origin:0 100%;opacity:0;transform:translateY(130%) rotate(5deg)}
+  .lift{opacity:0;transform:translateY(18px)}
+  .ready .hero-text .word{
+    opacity:1;transform:none;
+    transition:transform 1s cubic-bezier(.16,1,.3,1) var(--d,0s), opacity .45s ease-out var(--d,0s);
+  }
+  .ready .hero-text .lift{
+    opacity:1;transform:none;
+    transition:transform 1s cubic-bezier(.16,1,.3,1) var(--d,0s), opacity .65s ease-out var(--d,0s);
+  }
+  /* Pastdagi bo'limlar: ekranga kirganda paydo bo'ladi */
+  .in .word,.lift.in,.in .lift{
+    opacity:1;transform:none;
+    transition:transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s), opacity .5s ease-out var(--d,0s);
+  }
+  /* chiziq chapdan o'ngga "chiziladi" */
+  .draw{transform:scaleX(0);transform-origin:0 50%}
+  .in .draw{transform:none;transition:transform .9s cubic-bezier(.76,0,.24,1) var(--d,0s)}
+
+  /* ---------- Kontent (fon ustidan suzib chiqadi) ---------- */
+  .content{position:relative;z-index:3}
+  .container{width:100%;margin-inline:auto;padding-inline:16px}
+  @media (min-width:640px){.container{max-width:640px}}
+  @media (min-width:768px){.container{max-width:768px}}
+  @media (min-width:1024px){.container{max-width:1024px;padding-inline:24px}}
+  @media (min-width:1280px){.container{max-width:1280px}}
+  @media (min-width:1536px){.container{padding-inline:32px}}
+
+  /* ---------- About ---------- */
+  .about{padding-top:32px;scroll-margin-top:112px;color:rgb(183,171,152)}
+  .about-block{margin-bottom:96px}
+  .about h2{
+    width:fit-content;white-space:nowrap;margin-bottom:20px;
+    font-family:'Swanky and Moo Moo',cursive;font-weight:400;
+    font-size:2.625rem;line-height:44px;
+  }
+  .about .sub{
+    display:block;margin:8px 0 0 16px;transform:translateX(50%);
+    font-size:1.625rem;line-height:1;
+  }
+  .about .accent{color:rgb(233,127,97)}
+  .about-copy{
+    margin-top:12px;max-width:65ch;
+    font-size:1.125rem;font-weight:300;line-height:1.625;color:rgb(214,200,178);
+  }
+  .about-copy p + p{margin-top:1.625em;margin-top:1lh}
+  @media (min-width:640px){
+    .about h2{margin-bottom:28px}
+    .about-copy{margin-top:16px}
+  }
+  @media (min-width:768px){
+    .about .sub{font-size:1.75rem}
+    .about-copy{margin-left:160px;max-width:640px;font-size:1.25rem}
+  }
+  @media (min-width:1024px){
+    .about h2{font-size:3.125rem;line-height:48px}
+    .about-copy{margin-left:320px;margin-top:24px;line-height:36px}
+  }
+  @media (min-width:1150px){
+    .about h2{font-size:3.875rem;line-height:56px}
+    .about .sub{font-size:2.125rem}
+  }
+  @media (min-width:1400px){
+    .about h2{font-size:4.625rem;line-height:64px}
+  }
+
+  /* ---------- Work ---------- */
+  .work{padding-top:32px;margin-bottom:96px;overflow-x:clip;scroll-margin-top:112px;color:rgb(183,171,152)}
+  .work h2{
+    margin:24px 0 16px;
+    font-family:'Swanky and Moo Moo',cursive;font-weight:400;
+    font-size:3.4375rem;line-height:56px;letter-spacing:-.025em;
+  }
+  .work h2 .accent{color:rgb(233,127,97)}
+  .work-grid{display:flex;flex-direction:column;row-gap:56px}
+  .work-intro{
+    display:flex;flex-direction:column;gap:20px;width:100%;max-width:28rem;
+    font-size:14px;line-height:24px;font-weight:300;font-style:italic;color:rgba(214,200,178,.9);
+    text-wrap:pretty;
+  }
+  .work-list{display:flex;flex-direction:column;width:100%}
+
+  .project{position:relative;display:block;border-radius:12px;padding-bottom:32px;color:inherit;transition:scale .18s ease-out}
+  .project + .project{padding-top:32px}
+  .project:active{scale:.99}
+  .project-row{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .project-num{
+    width:80px;flex-shrink:0;
+    font-size:3.75rem;line-height:1;font-weight:600;letter-spacing:-.05em;
+    color:rgb(183,171,152);opacity:.2;transition:opacity .3s;
+  }
+  .project-body{min-width:0;flex:1}
+  .project h3{
+    margin-bottom:10px;font-size:2rem;line-height:36px;font-weight:400;letter-spacing:-.025em;
+    transition:color .18s ease-out;
+  }
+  .project-desc{
+    margin-bottom:16px;max-width:65ch;
+    font-size:16px;line-height:28px;font-weight:300;color:rgba(214,200,178,.85);
+    transition:color .18s ease-out;
+  }
+  .project-meta{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+  .project-meta b{font-size:1.875rem;line-height:1;font-weight:600;letter-spacing:-.025em;color:rgb(233,127,97)}
+  .project-meta span{font-size:14px;color:rgba(214,200,178,.75)}
+  .project-cta{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    font-size:14px;letter-spacing:.05em;text-transform:uppercase;transition:color .18s ease-out;
+  }
+  .project-cta svg{width:12px;height:12px;transition:transform .32s cubic-bezier(.16,1,.3,1)}
+  .project-soon{font-size:14px;font-weight:300;font-style:italic;color:rgba(214,200,178,.6)}
+  .project-line,.project-hover{position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none}
+  .project-line{background:rgba(183,171,152,.3)}
+  .project-hover{background:rgba(214,200,178,.7);transform:scaleX(0);transform-origin:100% 50%;transition:transform .32s cubic-bezier(.76,0,.24,1)}
+  .project:last-child{padding-bottom:0}
+  .project:last-child .project-line,.project:last-child .project-hover{display:none}
+  a.project:hover .project-num,a.project:focus-visible .project-num{opacity:.35}
+  a.project:hover :is(h3,.project-desc,.project-cta),a.project:focus-visible :is(h3,.project-desc,.project-cta){color:rgb(214,200,178)}
+  a.project:hover .project-cta svg{transform:translateX(3px)}
+  @media (hover:hover){a.project:hover .project-hover{transform:scaleX(1);transform-origin:0 50%}}
+  article.project h3{color:rgba(183,171,152,.7);max-width:28rem}
+
+  /* ---------- Contact (footer) ---------- */
+  .contact{
+    position:relative;overflow:hidden;scroll-margin-top:112px;color:rgb(183,171,152);
+    padding:64px 0 max(2.5rem,8svh);
+  }
+  .contact h2{
+    margin:24px 0 16px;
+    font-family:'Swanky and Moo Moo',cursive;font-weight:400;
+    font-size:3.4375rem;line-height:56px;letter-spacing:-.025em;
+  }
+  .contact h2 .accent{color:rgb(233,127,97)}
+  .contact-lead{
+    margin-bottom:32px;max-width:65ch;
+    font-size:16px;line-height:1.625;font-weight:300;color:rgba(214,200,178,.9);
+  }
+  .contact-top{margin-bottom:64px}
+  .contact-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+  .contact-links a{
+    display:inline-flex;align-items:center;gap:4px;min-height:44px;border-radius:8px;
+    font-size:16px;text-transform:uppercase;color:rgb(183,171,152);
+    transition:color .18s ease-out, opacity .18s ease-out, translate .18s ease-out;
+  }
+  .contact-links a:hover,.contact-links a:focus-visible{color:rgb(214,200,178)}
+  .contact-links a:active{translate:0 1px;opacity:.7}
+  .contact-links svg{width:16px;height:16px;flex-shrink:0;transition:transform .32s cubic-bezier(.16,1,.3,1)}
+  .contact-links a:hover svg{transform:translate(2px,-2px)}
+  .contact-rule{height:1px;margin-bottom:32px;background:rgb(183,171,152);opacity:.5}
+  .contact-bottom{
+    display:flex;flex-direction:column;justify-content:space-between;gap:40px;
+    font-size:14px;color:rgba(183,171,152,.85);
+  }
+  .contact-bottom .sign{font-family:'Swanky and Moo Moo',cursive;font-size:20px;line-height:1;color:rgb(214,200,178)}
+  @media (min-width:640px){
+    .contact{padding-bottom:max(4rem,14svh)}
+    .contact h2{font-size:4.125rem;line-height:1;letter-spacing:0}
+    .contact-lead{font-size:18px}
+    .contact-links{column-gap:32px}
+    .contact-bottom{flex-direction:row;font-size:16px}
+    .contact-bottom .sign{font-size:24px}
+  }
+  @media (min-width:768px){.contact h2{font-size:4.875rem}}
+  @media (min-width:1024px){
+    .contact h2{font-size:6rem}
+    .contact-lead{font-size:20px}
+    .contact-links a{font-size:18px}
+  }
+  @media (min-width:1536px){.contact h2{font-size:8rem;margin-bottom:23px}}
+
+  /* Kursor ortidan ergashuvchi "Open" doirasi */
+  .cursor-open{
+    position:fixed;left:0;top:0;z-index:20;pointer-events:none;
+    width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    background:rgb(214,200,178);color:rgb(47,44,41);
+    font-size:14px;line-height:1;text-transform:uppercase;
+    transform:translate3d(-200px,-200px,0) scale(0) rotate(15deg);will-change:transform;
+  }
+  .cursor-open svg{width:11px;height:11px}
+
+  @media (min-width:640px){
+    .work{padding-top:64px}
+    .work h2{font-size:4.125rem;line-height:1;letter-spacing:0}
+    .project-row{flex-direction:row;gap:24px}
+    .project-num{width:96px;font-size:4.5rem}
+    .project h3{font-size:2.25rem;line-height:1.375}
+  }
+  @media (min-width:768px){
+    .work h2{font-size:4.875rem}
+    .work-grid{flex-direction:row;align-items:flex-start;column-gap:64px;row-gap:0}
+    .work-intro{min-width:0;max-width:none;flex:2 1 0}
+    .work-list{min-width:0;flex:3 1 0}
+    .project-row{flex-direction:column;gap:16px}
+    .project-num{font-size:6rem}
+  }
+  @media (min-width:1024px){
+    .work h2{font-size:6rem}
+    .work-grid{column-gap:80px}
+    .work-intro{gap:24px;font-size:16px;line-height:28px}
+    .work-list{margin-top:32px}
+    .project{padding-bottom:40px}
+    .project + .project{padding-top:40px}
+    .project-num{width:112px}
+    .project h3{margin-bottom:14px}
+  }
+  @media (min-width:1280px){
+    .work-grid{column-gap:112px}
+    .project{padding-bottom:44px}
+    .project + .project{padding-top:44px}
+    .project-row{flex-direction:row;gap:40px}
+    .project-num{width:128px}
+    .project-desc{font-size:18px;line-height:32px}
+  }
+  @media (min-width:1536px){
+    .work h2{font-size:8rem}
+  }
+  @media (max-width:360px){
+    .project-row{gap:8px}
+    .project-num{width:72px;font-size:3rem}
+    .project h3{font-size:1.875rem}
+  }
+
+  /* Kino plyonkasiga o'xshash yengil don (grain) */
+  .grain{
+    position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .word,.lift,.draw{opacity:1 !important;transform:none !important;transition:none !important}
+    .cursor-open{display:none}
+  }
+
+  /* Tik ekranlarda yigit va mototsikl markazda tursin */
+  @media (max-aspect-ratio:1/1){
+    .hero-bg{background-position:53% 60%}
+  }
+  /* Telefon: yigit, choynak va mototsiklning old qismi ko'rinsin */
+  @media (max-aspect-ratio:3/4){
+    .hero-bg{background-position:49% 60%}
+  }
+  @media (max-width:640px){
+    .role,.nav-divider{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <nav class="nav-links" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a class="resume" href="resume.pdf" target="_blank" rel="noopener">
+      Resume
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5"/></svg>
+    </a>
+    <span class="nav-divider" aria-hidden="true"></span>
+    <span class="role">Educator &amp; Tech Enthusiast</span>
+  </div>
+</header>
+<div class="nav-veil" id="navVeil" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg" role="img" aria-label="A man sitting on a hilltop beside a motorcycle at sunset, overlooking city lights"></div>
+
+    <div class="scroll-dim" id="scrollDim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ✏️ Ism va matnni o'zingiznikiga almashtiring -->
+    <div class="hero-text" id="heroText">
+      <h1>
+        <span class="mask"><span class="word" style="--d:.1s">Hello,</span></span>
+        <span class="mask"><span class="word" style="--d:.155s">I'm</span></span>
+        <span class="mask name-mask" style="display:block"><span class="word name" style="--d:.3s">Shohruz</span></span>
+      </h1>
+      <p class="lift" style="--d:.75s">
+        <span>I teach at university and live for technology.</span>
+        <span>Still the most curious student in the room.</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="content">
+    <!-- ✏️ About matnini o'zingizga moslab o'zgartiring -->
+    <section class="about container" id="about" tabindex="-1">
+      <div class="about-block">
+        <h2 data-reveal>
+          <span class="mask"><span class="word" style="--d:0s">Educator,</span></span><br>
+          <span class="mask"><span class="word" style="--d:.11s">Tech&nbsp;Geek</span></span>
+          <span class="sub">by <span class="accent"><span class="mask"><span class="word" style="--d:.24s">nature</span></span></span></span>
+        </h2>
+        <div class="about-copy">
+          <p class="lift" data-reveal style="--d:.14s">I teach at a university, where I help students turn curiosity into real skills, guiding them from first principles to projects they are proud to build.</p>
+          <p class="lift" data-reveal style="--d:.14s">Outside the lecture hall, I'm the one taking things apart to see how they work. I follow new technology closely, test it hands-on, and bring what I learn back to the classroom, so my students learn with the tools the industry actually uses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✏️ Work: quyidagi uchta loyiha NAMUNA. Sarlavha, tavsif, ko'rsatkich (project-meta) va
+         havolani (href) o'zingizning haqiqiy ishlaringizga almashtiring.
+         Havolasi yo'q loyiha uchun <a> o'rniga <article> ishlating (3-namuna kabi). -->
+    <section class="work container" id="work" tabindex="-1">
+      <h2 data-reveal>
+        <span class="mask"><span class="word" style="--d:0s">Selected</span></span>
+        <span class="accent"><span class="mask"><span class="word" style="--d:.13s">works</span></span></span>
+      </h2>
+
+      <div class="work-grid">
+        <div class="work-intro">
+          <p class="lift" data-reveal style="--d:.14s">I work where teaching meets technology: designing courses, building tools that make learning easier, and testing new tech long before it reaches the classroom.</p>
+          <p class="lift" data-reveal style="--d:.23s">Most of these projects began with a student's question or my own curiosity. Each one taught me something I now pass on in my lectures.</p>
+        </div>
+
+        <div class="work-list">
+          <a class="project" href="https://megabit.uz" target="_blank" rel="noopener noreferrer" data-reveal data-cursor="open">
+            <div class="project-row">
+              <div class="project-num"><span class="lift" style="display:block">01.</span></div>
+              <div class="project-body">
+                <h3>
+                  <span class="mask"><span class="word" style="--d:.08s">Software</span></span>
+                  <span class="mask"><span class="word" style="--d:.135s">Development</span></span>
+                  <span class="mask"><span class="word" style="--d:.19s">Course</span></span>
+                </h3>
+                <p class="project-desc lift" style="--d:.14s">A hands-on university course built around real workflows: version control, code review, testing and deployment, so students graduate with habits the industry expects.</p>
+                <p class="project-meta lift" style="--d:.23s"><b>Course</b><span>university teaching</span></p>
+                <span class="project-cta lift" style="--d:.32s">Visit megabit.uz
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3"/></svg>
+                </span>
+              </div>
+            </div>
+            <span class="project-line draw" style="--d:.41s" aria-hidden="true"></span>
+            <span class="project-hover" aria-hidden="true"></span>
+          </a>
+
+          <article class="project" data-reveal>
+            <div class="project-row">
+              <div class="project-num"><span class="lift" style="display:block">02.</span></div>
+              <div class="project-body">
+                <h3>
+                  <span class="mask"><span class="word" style="--d:.08s">AI</span></span>
+                  <span class="mask"><span class="word" style="--d:.135s">in</span></span>
+                  <span class="mask"><span class="word" style="--d:.19s">the</span></span>
+                  <span class="mask"><span class="word" style="--d:.245s">Classroom</span></span>
+                </h3>
+                <p class="project-desc lift" style="--d:.14s">Experiments with AI assistants as study partners: where they help students learn faster, where they get in the way, and how to teach with them honestly.</p>
+                <p class="project-meta lift" style="--d:.23s"><b>Research</b><span>ongoing</span></p>
+                <p class="project-soon lift" style="--d:.32s">Write-up coming soon</p>
+              </div>
+            </div>
+            <span class="project-line draw" style="--d:.41s" aria-hidden="true"></span>
+          </article>
+
+          <article class="project" data-reveal>
+            <div class="project-row">
+              <div class="project-num"><span class="lift" style="display:block">03.</span></div>
+              <div class="project-body">
+                <h3>
+                  <span class="mask"><span class="word" style="--d:.08s">Home</span></span>
+                  <span class="mask"><span class="word" style="--d:.135s">Lab</span></span>
+                  <span class="mask"><span class="word" style="--d:.19s">Experiments</span></span>
+                </h3>
+                <p class="project-desc lift" style="--d:.14s">Servers, single-board computers and gadgets where I try new technology first, before it earns a place in my lectures.</p>
+                <p class="project-soon lift" style="--d:.23s">Write-up coming soon</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="contact" id="contact" tabindex="-1" data-reveal>
+      <div class="container">
+        <div class="contact-top">
+          <h2>
+            <span class="mask"><span class="word" style="--d:0s">Say</span></span>
+            <span class="accent"><span class="mask"><span class="word" style="--d:.13s">hello</span></span></span>
+          </h2>
+          <p class="contact-lead lift" style="--d:.14s">Have a question about a course, an idea for a project, or a gadget I really should try? Write to me. I answer every message, usually faster than I grade assignments.</p>
+          <nav class="contact-links" aria-label="Contact links">
+            <a class="lift" style="--d:.23s" href="mailto:tshohruz@gmail.com">Email<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></a>
+            <a class="lift" style="--d:.32s" href="https://t.me/s404ruz" target="_blank" rel="noopener noreferrer">Telegram<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></a>
+            <a class="lift" style="--d:.41s" href="https://github.com/s404ruz" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></a>
+            <a class="lift" style="--d:.50s" href="https://www.linkedin.com/in/s404ruz" target="_blank" rel="noopener noreferrer">LinkedIn<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></a>
+            <a class="lift" style="--d:.59s" href="resume.pdf" target="_blank" rel="noopener">Resume<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></a>
+          </nav>
+        </div>
+        <div class="contact-rule draw" style="--d:.59s" aria-hidden="true"></div>
+        <div class="contact-bottom lift" style="--d:.68s">
+          <p>Designed &amp; developed by <span class="sign">Shohruz</span></p>
+          <p>© <span id="year">2026</span> · All rights reserved</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div class="cursor-open" id="cursorOpen" aria-hidden="true">Open
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9L9 3M4 3h5v5"/></svg>
+  </div>
+</main>
+
+<script>
+/* Sichqonchaga teskari yo'nalishda fonni yengil siljitish */
+(() => {
+  const bg = document.getElementById('heroBg');
+  const text = document.getElementById('heroText');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Rasm va shrift yuklangach matn "yozila" boshlaydi */
+  const img = new Image();
+  img.src = 'assets/hero.jpg';
+  const imgReady = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  const fontReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  // sekin internetda birinchi ekran uzoq bo'sh turmasligi uchun ko'pi bilan 1.2 s kutiladi
+  const timeout = new Promise(r => setTimeout(r, 1200));
+  Promise.race([Promise.all([imgReady, fontReady]), timeout])
+    .then(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+
+  /* ---- Skrol + sichqoncha: bitta silliq sikl ----
+   * scene.pan — kamera qancha yuqoriga ko'tarilgani (px); js/hero-scene.js har kadrda o'qiydi */
+  const scene = window.heroScene = { pan: 0, night: 0, mx: 0, my: 0 };
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const hero = document.getElementById('home');
+  const dim = document.getElementById('scrollDim');
+  const veil = document.getElementById('navVeil');
+  const finePointer = matchMedia('(pointer: fine)').matches;
+  const useMouse = finePointer && !reduce;
+
+  const MAX = 18;           // sichqoncha: eng ko'p siljish (px)
+  const EASE = 0.06;        // sichqoncha silliqligi
+  const SCROLL_EASE = reduce ? 1 : 0.12;   // skrol silliqligi (kamera biroz "kechikib" ergashadi)
+  let tx = 0, ty = 0, x = 0, y = 0;
+  let sy = scrollY, s = sy, raf = null;
+  const clamp01 = v => Math.min(1, Math.max(0, v));
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+
+  addEventListener('scroll', () => { sy = scrollY; kick(); }, { passive: true });
+  addEventListener('resize', kick);
+  if (useMouse) {
+    addEventListener('mousemove', e => {
+      tx = -(e.clientX / innerWidth - 0.5) * 2 * MAX;   // teskari yo'nalish
+      ty = -(e.clientY / innerHeight - 0.5) * 2 * MAX;
+      kick();
+    });
+    document.addEventListener('mouseleave', () => { tx = 0; ty = 0; kick(); });
+  }
+
+  function loop() {
+    x += (tx - x) * EASE;
+    y += (ty - y) * EASE;
+    s += (sy - s) * SCROLL_EASE;
+    if (Math.abs(sy - s) < 0.1) s = sy;
+    scene.mx = x / MAX;                                   // yulduzlar parallaksi uchun (-1..1)
+    scene.my = y / MAX;
+
+    const vh = hero.clientHeight;
+    const p = clamp01(s / (vh * 1.1));                    // 0 — bosh sahifa, 1 — osmonga qaragan
+    const ease = 1 - (1 - p) * (1 - p);
+    // kamera ko'tariladi; keyingi bo'limlarda yana sekin yuqoriga — to'liq tungi osmonga
+    const up = vh * 0.8 * ease + Math.min(Math.max(0, s - vh * 1.1) * 0.3, vh * 0.55);
+    // sahifa oxirida (Contact) kamera yana landshaftga tushadi — endi tun
+    const maxS = document.documentElement.scrollHeight - innerHeight;
+    const f = clamp01((s - (maxS - vh * 1.05)) / (vh * 1.05));
+    const down = f * f * (3 - 2 * f);
+    scene.pan = up * (1 - down);
+    // skrol bilan vaqt o'tadi: quyosh botadi, tun tushadi
+    scene.night = clamp01((s - vh * .25) / (vh * 1.25));
+
+    dim.style.opacity = (clamp01(s / vh) * 0.75 * (1 - down * .55)).toFixed(3);
+    veil.style.opacity = clamp01((s - vh * .25) / (vh * .5)).toFixed(3);
+    const fade = clamp01(s / (vh * .38));
+    text.style.opacity = (1 - fade).toFixed(3);
+    text.style.transform = `translate3d(${(-x * .3).toFixed(2)}px, ${(-y * .3 - s * .22).toFixed(2)}px, 0)`;
+    bg.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(1.02)`;
+
+    const busy = Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05 || s !== sy;
+    raf = busy ? requestAnimationFrame(loop) : null;
+  }
+  loop();
+
+  /* ---- Bo'limlar ekranga kirganda so'zlar va matn paydo bo'ladi ---- */
+  const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
+
+  /* ---- Menyuda hozirgi bo'lim belgilanadi ---- */
+  const header = document.querySelector('.navbar');
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    const a = links.find(l => l.getAttribute('href') === '#' + e.target.id);
+    if (a) a.classList.toggle('active', e.isIntersecting);
+    header.classList.toggle('has-active', links.some(l => l.classList.contains('active')));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(sec => spy.observe(sec));
+
+  /* ---- Loyiha ustida kursor ortidan "Open" doirasi ergashadi ---- */
+  const cur = document.getElementById('cursorOpen');
+  if (useMouse && cur) {
+    let mx = -200, my = -200, cx = mx, cy = my, sc = 0, tsc = 0, seen = false, craf = null;
+    const run = () => { if (!craf) craf = requestAnimationFrame(step); };
+    addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (!seen) { cx = mx; cy = my; seen = true; }
+      if (tsc || sc > .001) run();
+    }, { passive: true });
+    document.querySelectorAll('[data-cursor="open"]').forEach(el => {
+      el.addEventListener('pointerenter', e => { mx = e.clientX; my = e.clientY; tsc = 1; run(); });
+      el.addEventListener('pointerleave', () => { tsc = 0; run(); });
+    });
+    function step() {
+      cx += (mx - cx) * .2;
+      cy += (my - cy) * .2;
+      sc += (tsc - sc) * .16;
+      const rot = 15 * (1 - sc);
+      cur.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+      const busy = Math.abs(mx - cx) > .3 || Math.abs(my - cy) > .3 || Math.abs(tsc - sc) > .002;
+      craf = busy ? requestAnimationFrame(step) : null;
+    }
+  }
+})();
+</script>
+<script src="js/hero-scene.js" defer></script>
+</body>
+</html>
