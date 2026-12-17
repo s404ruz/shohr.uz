@@ -196,6 +196,29 @@
 
   /* ---------- Kontent (fon ustidan suzib chiqadi) ---------- */
   .content{position:relative;z-index:3}
+
+  /* ---------- Osmondagi iqtibos ----------
+     Kamera tungi osmonga to'liq ko'tarilgan joyda paydo bo'ladi va keyingi bo'lim kelganda so'nadi
+     (shaffofligi skrolga bog'liq — pastdagi skriptda). Bo'lim balandligi kamera ko'tarilishiga moslangan. */
+  .sky-quote{height:130vh;height:130svh;position:relative}
+  .sky-quote figure{
+    position:absolute;left:0;right:0;top:60%;transform:translateY(-50%);
+    margin-inline:auto;width:min(92vw,46rem);padding-inline:24px;text-align:center;
+    opacity:0;will-change:opacity,transform;
+  }
+  .sky-quote .qmark{
+    display:block;height:clamp(22px,2.4vw,34px);width:auto;margin:0 auto clamp(14px,1.6vw,22px);
+    color:rgba(233,127,97,.9);
+  }
+  .sky-quote blockquote p{
+    font-size:clamp(24px,3.1vw,44px);line-height:1.3;font-weight:300;letter-spacing:-.015em;
+    color:#efe6d6;text-wrap:balance;text-shadow:0 0 24px rgba(3,6,14,.9),0 0 2px rgba(3,6,14,.6);
+  }
+  .sky-quote figcaption{
+    margin-top:clamp(18px,2vw,28px);font-size:clamp(12px,.95vw,14px);font-weight:400;
+    letter-spacing:.18em;text-transform:uppercase;color:rgba(214,200,178,.62);
+  }
+  .sky-quote figcaption::before{content:'';display:inline-block;width:28px;height:1px;margin-right:14px;vertical-align:middle;background:currentColor}
   .container{width:100%;margin-inline:auto;padding-inline:16px}
   @media (min-width:640px){.container{max-width:640px}}
   @media (min-width:768px){.container{max-width:768px}}
@@ -462,6 +485,15 @@
   </section>
 
   <div class="content">
+    <!-- Tungi osmon to'liq ochilganda chiqadigan iqtibos -->
+    <section class="sky-quote" aria-label="Quote">
+      <figure id="skyQuote">
+        <svg class="qmark" viewBox="0 0 55.4 40" aria-hidden="true"><path fill="currentColor" d="M0 40 11.9 0H25L19.4 40ZM30.3 40 42.2 0H55.4L49.7 40Z"/></svg>
+        <blockquote><p>Luck is what happens when preparation meets opportunity.</p></blockquote>
+        <figcaption>Attributed to Seneca</figcaption>
+      </figure>
+    </section>
+
     <!-- ✏️ About matnini o'zingizga moslab o'zgartiring -->
     <section class="about container" id="about" tabindex="-1">
       <div class="about-block">
@@ -602,6 +634,7 @@
   const hero = document.getElementById('home');
   const dim = document.getElementById('scrollDim');
   const veil = document.getElementById('navVeil');
+  const quote = document.getElementById('skyQuote');
   const finePointer = matchMedia('(pointer: fine)').matches;
   const useMouse = finePointer && !reduce;
 
@@ -651,6 +684,15 @@
     text.style.opacity = (1 - fade).toFixed(3);
     text.style.transform = `translate3d(${(-x * .3).toFixed(2)}px, ${(-y * .3 - s * .22).toFixed(2)}px, 0)`;
     bg.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(1.02)`;
+
+    // iqtibos: ekran o'rtasiga yaqinlashgan sari paydo bo'ladi, uzoqlashsa so'nadi
+    const qr = quote.getBoundingClientRect();
+    const qd = Math.abs(qr.top + qr.height / 2 - innerHeight / 2) / (innerHeight * .42);
+    const qa = clamp01(1 - qd);
+    const qe = qa * qa * (3 - 2 * qa);
+    quote.style.opacity = qe.toFixed(3);
+    quote.style.transform = reduce ? 'translateY(-50%)'
+      : `translate3d(${(-x * .15).toFixed(2)}px, calc(-50% + ${((1 - qe) * 14).toFixed(2)}px), 0)`;
 
     const busy = Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05 || s !== sy;
     raf = busy ? requestAnimationFrame(loop) : null;
